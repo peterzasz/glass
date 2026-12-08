@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <utility>
+#include <execution>
 
 // -----------------------------------------------------------------------------
 // Cutter
@@ -1654,6 +1655,10 @@ int PlacementGenerator::which_child(int node_id)
     return -1;
 }
 
+// -----------------------------------------------------------------------------
+// PL cutter
+// -----------------------------------------------------------------------------
+
 void apply_change(Solution& s, const Change& c)
 {
     for(const auto& node_change : c.updates )
@@ -1703,32 +1708,36 @@ bool PLCutter::cut(Item& item, int prev_item_id, int node_id)
     }
     else
     {
+        std::vector<Solution> solutions(placements.size(),_s);
+        std::vector<Batch> batches(placements.size(),_batch);
+        std::vector<PlateFiller> fillers;
+        fillers.reserve(placements.size());
         int items_placed = -1;
-        PlateFiller eval_filler(_eval_method,_bin,_s,_batch,items_placed);
 
-        int max_val = -1;
-        Change best_change;
-
-        Solution save_solution = _s;
-        Batch save_batch = _batch;
-
-        for(const auto& change : placements)
+        for(int i = 0; i < placements.size(); ++i)
         {
-            apply_change(_s,change);
-
-            int val = eval_filler.fill();
-            
-            if(val > max_val)
-            {
-                max_val = val;
-                best_change = change;
-            }
-
-            _s = save_solution;
-            _batch = save_batch;
+            fillers.emplace_back(_eval_method,_bin,solutions[i],batches[i],items_placed);
         }
 
-        apply_change(_s,best_change);
+        std::vector<int> values(placements.size());
+
+        std::for_each(
+            std::execution::par,
+            fillers.begin(),
+            fillers.end(),
+            [&](PlateFiller& filler)
+            {
+                size_t i = &filler - fillers.data();
+                apply_change(solutions[i],placements[i]);
+                values[i] = filler.fill();
+            }
+        );
+
+        auto max_it = std::max_element(values.begin(), values.end());
+
+        size_t max_id = std::distance(values.begin(), max_it);
+
+        apply_change(_s,placements[max_id]);
 
         return true;
     }

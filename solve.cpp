@@ -3,6 +3,8 @@
 #include "cutter.h"
 #include "platefiller.h"
 #include <iostream>
+#include <execution>
+#include <algorithm>
 
 void Solver::set_waste(int node_id)
 {
@@ -65,39 +67,38 @@ void Solver::solve()
                     true
                 );
         
-        Solution save_solution = _s;
-        Batch save_batch = _batch;
-        int save_itemsplaced = items_placed;
+        std::vector<Solution> solutions(_fillers.size(),_s);
+        std::vector<Batch> batches(_fillers.size(),_batch);
+        std::vector<int> items_placed_vec(_fillers.size(),items_placed);
+        
+        std::vector<PlateFiller> fillers;
+        fillers.reserve(_fillers.size());
 
-        int max_val = -1;
-        Solution best_solution;
-        Batch best_batch;
-        int best_items_placed;
-
-        for(const auto& filler_type : _fillers)
+        for(size_t i = 0; i < _fillers.size(); ++i)
         {
-            PlateFiller filler = PlateFiller(filler_type,bin,_s,_batch,items_placed);
-
-            std::cout << "Start filling up plate " << bin.id << " using " << filler_type << std::endl;
-
-            int val = filler.fill();
-
-            if(val > max_val)
-            {
-                max_val = val;
-                best_solution = _s;
-                best_batch = _batch;
-                best_items_placed = items_placed;
-            }
-
-            _s = save_solution;
-            _batch = save_batch;
-            items_placed = save_itemsplaced;
+            fillers.emplace_back(_fillers[i],bin,solutions[i],batches[i],items_placed_vec[i]);
         }
 
-        _s = best_solution;
-        _batch = best_batch;
-        items_placed = best_items_placed;
+        std::vector<int> values(_fillers.size());
+
+        std::for_each(
+            std::execution::par,
+            fillers.begin(),
+            fillers.end(),
+            [&](PlateFiller& filler)
+            {
+                size_t i = &filler - fillers.data();
+                std::cout << "Start filling up plate " << bin.id << " with: " << _fillers[i] << "\n";
+                values[i] = filler.fill();
+            }
+        );
+        
+        auto max_it = std::max_element(values.begin(), values.end());
+        size_t max_id = std::distance(values.begin(), max_it);
+
+        _batch = batches[max_id];
+        _s = solutions[max_id];
+        items_placed = items_placed_vec[max_id];
 
         bool finished = true;
 

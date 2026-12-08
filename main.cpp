@@ -95,53 +95,58 @@ int main(int argc,char **argv)
 
         if(ordering_code == "NO")
         {
-            fillers.push_back(FillerType{
+            fillers.emplace_back(
                 Ordering::NoOrder,
                 method
-            });
+            );
         }
         else if(ordering_code == "DA")
         {
-            fillers.push_back(FillerType{
+            fillers.emplace_back(
                 Ordering::AreaOrder,
                 method
-            });
+            );
         }
         else if(ordering_code == "WH")
         {
-            fillers.push_back(FillerType{
+            fillers.emplace_back(
                 Ordering::WidthHeight,
                 method
-            });
+            );
         }
         else if(ordering_code == "HW")
         {
-            fillers.push_back(FillerType{
+            fillers.emplace_back(
                 Ordering::HeightWidth,
                 method
-            });
+            );
         }
         else if(ordering_code == "ALL")
         {
-            fillers.push_back(FillerType{
+            fillers.emplace_back(
                 Ordering::NoOrder,
                 method
-            });
+            );
 
-            fillers.push_back(FillerType{
+            fillers.emplace_back(
                 Ordering::AreaOrder,
                 method
-            });
+            );
 
-            fillers.push_back(FillerType{
+            fillers.emplace_back(
                 Ordering::HeightWidth,
                 method
-            });
+            );
 
-            fillers.push_back(FillerType{
+            fillers.emplace_back(
                 Ordering::WidthHeight,
                 method
-            });
+            );
+
+            fillers.emplace_back(
+                Ordering::AreaOrder,
+                FillMethod::OrderLookahead
+            );
         }
         else
         {
