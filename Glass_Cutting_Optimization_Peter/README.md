@@ -67,8 +67,7 @@ Before running `./a.out`, make sure the working directory contains:
 Example:
 
 ```bash
-mkdir -p Solution stats
-./a.out A1 PL2 ALL stats/A1_stats.csv
+./a.out A1 PL2 ALL statistics/5_different_orders_2
 ```
 
 ### Plates number lower bound (`PNLB`)
@@ -82,7 +81,6 @@ mkdir -p Solution stats
 Example:
 
 ```bash
-mkdir -p stats
-./a.out A1 PNLB stats/A1_pnlb.csv
+./a.out A1 PNLB statistics/lower_bound
 ```
 
