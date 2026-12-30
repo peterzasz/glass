@@ -1,0 +1,328 @@
+{
+  "m1-a-basic": {
+    "method": "01_Greedy_Multistart",
+    "dataset": "A",
+    "stage": "Basic",
+    "source": "methods/01_Greedy_Multistart/Basic_Greedy_A.cpp",
+    "attempts": 1,
+    "solver_warm_start": false,
+    "flags": [],
+    "baseline": null,
+    "output": "output/01_Greedy_Multistart/Dataset_A/Basic",
+    "optimization": "-O2"
+  },
+  "m1-a-multistart": {
+    "method": "01_Greedy_Multistart",
+    "dataset": "A",
+    "stage": "Multi_start",
+    "source": "methods/01_Greedy_Multistart/Randomized_Multistart_A_B.cpp",
+    "attempts": 200,
+    "solver_warm_start": false,
+    "flags": [
+      "ALL",
+      "ALL"
+    ],
+    "baseline": null,
+    "output": "output/01_Greedy_Multistart/Dataset_A/Multi_start",
+    "optimization": "-O2"
+  },
+  "m1-b-initial": {
+    "method": "01_Greedy_Multistart",
+    "dataset": "B",
+    "stage": "Initial",
+    "source": "methods/01_Greedy_Multistart/Randomized_Multistart_A_B.cpp",
+    "attempts": 200,
+    "solver_warm_start": false,
+    "flags": [
+      "ALL",
+      "ALL"
+    ],
+    "baseline": null,
+    "output": "output/01_Greedy_Multistart/Dataset_B/Initial",
+    "optimization": "-O2"
+  },
+  "m1-b-defect": {
+    "method": "01_Greedy_Multistart",
+    "dataset": "B",
+    "stage": "Defect_aware",
+    "source": "methods/01_Greedy_Multistart/Defect_Aware_Multistart_B.cpp",
+    "attempts": 200,
+    "solver_warm_start": false,
+    "flags": [
+      "ALL",
+      "ALL"
+    ],
+    "baseline": "warm_start/m1-b-defect",
+    "output": "output/01_Greedy_Multistart/Dataset_B/Defect_aware",
+    "optimization": "-O2"
+  },
+  "m2-a-multi-item": {
+    "method": "02_Multi_Item_Fourth_Stage",
+    "dataset": "A",
+    "stage": "Multi_item",
+    "source": "methods/02_Multi_Item_Fourth_Stage/Multi_Item_Rows_A_B.cpp",
+    "attempts": 200,
+    "solver_warm_start": false,
+    "flags": [
+      "ALL",
+      "ALL"
+    ],
+    "baseline": "warm_start/m2-a-multi-item",
+    "output": "output/02_Multi_Item_Fourth_Stage/Dataset_A/Multi_item",
+    "optimization": "-O3"
+  },
+  "m2-b-equal-height": {
+    "method": "02_Multi_Item_Fourth_Stage",
+    "dataset": "B",
+    "stage": "Equal_height_multi_item",
+    "source": "methods/02_Multi_Item_Fourth_Stage/Multi_Item_Rows_A_B.cpp",
+    "attempts": 200,
+    "solver_warm_start": false,
+    "flags": [
+      "ALL",
+      "ALL"
+    ],
+    "baseline": "warm_start/m2-b-equal-height",
+    "output": "output/02_Multi_Item_Fourth_Stage/Dataset_B/Equal_height_multi_item",
+    "optimization": "-O3"
+  },
+  "m2-b-hybrid": {
+    "method": "02_Multi_Item_Fourth_Stage",
+    "dataset": "B",
+    "stage": "Hybrid_fourth_stage",
+    "source": "methods/02_Multi_Item_Fourth_Stage/Hybrid_Fourth_Stage_B.cpp",
+    "attempts": 80,
+    "solver_warm_start": false,
+    "flags": [
+      "ALL",
+      "ALL"
+    ],
+    "baseline": "warm_start/m2-b-hybrid",
+    "output": "output/02_Multi_Item_Fourth_Stage/Dataset_B/Hybrid_fourth_stage",
+    "optimization": "-O3"
+  },
+  "m3-b-reconstruct": {
+    "method": "03_Density_Reconstruction_GRASP",
+    "dataset": "B",
+    "stage": "Suffix_reconstruction",
+    "source": "methods/03_Density_Reconstruction_GRASP/Suffix_Reconstruction_B.cpp",
+    "attempts": 100,
+    "solver_warm_start": true,
+    "flags": [
+      "ALL",
+      "ALL"
+    ],
+    "baseline": "warm_start/m3-b-reconstruct",
+    "output": "output/03_Density_Reconstruction_GRASP/Dataset_B/Suffix_reconstruction",
+    "optimization": "-O3"
+  },
+  "m3-b-density": {
+    "method": "03_Density_Reconstruction_GRASP",
+    "dataset": "B",
+    "stage": "Density",
+    "source": "methods/03_Density_Reconstruction_GRASP/Density_Reconstruction_B_X.cpp",
+    "attempts": 30,
+    "solver_warm_start": true,
+    "flags": [
+      "ALL",
+      "ALL"
+    ],
+    "baseline": "warm_start/m3-b-density",
+    "output": "output/03_Density_Reconstruction_GRASP/Dataset_B/Density",
+    "optimization": "-O3"
+  },
+  "m3-b-grasp": {
+    "method": "03_Density_Reconstruction_GRASP",
+    "dataset": "B",
+    "stage": "GRASP",
+    "source": "methods/03_Density_Reconstruction_GRASP/GRASP_B_X.cpp",
+    "attempts": 40,
+    "solver_warm_start": true,
+    "flags": [
+      "ALL",
+      "ALL"
+    ],
+    "baseline": "warm_start/m3-b-grasp",
+    "output": "output/03_Density_Reconstruction_GRASP/Dataset_B/GRASP",
+    "optimization": "-O3"
+  },
+  "m3-x-density": {
+    "method": "03_Density_Reconstruction_GRASP",
+    "dataset": "X",
+    "stage": "Density",
+    "source": "methods/03_Density_Reconstruction_GRASP/Density_Reconstruction_B_X.cpp",
+    "attempts": 30,
+    "solver_warm_start": false,
+    "flags": [
+      "ALL",
+      "ALL"
+    ],
+    "baseline": null,
+    "output": "output/03_Density_Reconstruction_GRASP/Dataset_X/Density",
+    "optimization": "-O3"
+  },
+  "m3-x-grasp": {
+    "method": "03_Density_Reconstruction_GRASP",
+    "dataset": "X",
+    "stage": "GRASP",
+    "source": "methods/03_Density_Reconstruction_GRASP/GRASP_B_X.cpp",
+    "attempts": 40,
+    "solver_warm_start": true,
+    "flags": [
+      "ALL",
+      "ALL"
+    ],
+    "baseline": "warm_start/m3-x-grasp",
+    "output": "output/03_Density_Reconstruction_GRASP/Dataset_X/GRASP",
+    "optimization": "-O3"
+  },
+  "m4-b-lookahead": {
+    "method": "04_Lookahead_Adaptive_Beam",
+    "dataset": "B",
+    "stage": "Two_strip_lookahead",
+    "source": "methods/04_Lookahead_Adaptive_Beam/Two_Strip_Lookahead_B.cpp",
+    "attempts": 60,
+    "solver_warm_start": true,
+    "flags": [
+      "ALL",
+      "ALL"
+    ],
+    "baseline": "warm_start/m4-b-lookahead",
+    "output": "output/04_Lookahead_Adaptive_Beam/Dataset_B/Two_strip_lookahead",
+    "optimization": "-O3"
+  },
+  "m4-b-annealing": {
+    "method": "04_Lookahead_Adaptive_Beam",
+    "dataset": "B",
+    "stage": "Simulated_annealing",
+    "source": "methods/04_Lookahead_Adaptive_Beam/Simulated_Annealing_B_X.cpp",
+    "attempts": 60,
+    "solver_warm_start": true,
+    "flags": [
+      "ALL",
+      "ALL"
+    ],
+    "baseline": "warm_start/m4-b-annealing",
+    "output": "output/04_Lookahead_Adaptive_Beam/Dataset_B/Simulated_annealing",
+    "optimization": "-O3"
+  },
+  "m4-x-annealing": {
+    "method": "04_Lookahead_Adaptive_Beam",
+    "dataset": "X",
+    "stage": "Simulated_annealing",
+    "source": "methods/04_Lookahead_Adaptive_Beam/Simulated_Annealing_B_X.cpp",
+    "attempts": 60,
+    "solver_warm_start": true,
+    "flags": [
+      "ALL",
+      "ALL"
+    ],
+    "baseline": "warm_start/m4-x-annealing",
+    "output": "output/04_Lookahead_Adaptive_Beam/Dataset_X/Simulated_annealing",
+    "optimization": "-O3"
+  },
+  "m4-a-beam": {
+    "method": "04_Lookahead_Adaptive_Beam",
+    "dataset": "A",
+    "stage": "Beam_recreated",
+    "source": "methods/04_Lookahead_Adaptive_Beam/Beam_Search_Recreated_A_X.cpp",
+    "attempts": 10,
+    "solver_warm_start": true,
+    "flags": [
+      "ALL",
+      "ALL"
+    ],
+    "baseline": "warm_start/m4-a-beam",
+    "output": "output/04_Lookahead_Adaptive_Beam/Dataset_A/Beam_recreated",
+    "optimization": "-O3",
+    "target_instance": "A13",
+    "extra": [
+      "982347",
+      "8"
+    ]
+  },
+  "m4-x-beam": {
+    "method": "04_Lookahead_Adaptive_Beam",
+    "dataset": "X",
+    "stage": "Beam_recreated",
+    "source": "methods/04_Lookahead_Adaptive_Beam/Beam_Search_Recreated_A_X.cpp",
+    "attempts": 20,
+    "solver_warm_start": true,
+    "flags": [
+      "ALL",
+      "ALL"
+    ],
+    "baseline": "warm_start/m4-x-beam",
+    "output": "output/04_Lookahead_Adaptive_Beam/Dataset_X/Beam_recreated",
+    "optimization": "-O3",
+    "target_instance": "X8",
+    "extra": [
+      "20261228",
+      "24"
+    ]
+  },
+  "m3-b-grasp-phase1": {
+    "method": "03_Density_Reconstruction_GRASP",
+    "dataset": "B",
+    "stage": "GRASP_Phase1",
+    "source": "methods/03_Density_Reconstruction_GRASP/GRASP_Phase1_B.cpp",
+    "attempts": 30,
+    "solver_warm_start": true,
+    "flags": [
+      "ALL",
+      "ALL"
+    ],
+    "baseline": "warm_start/m3-b-grasp-phase1",
+    "output": null,
+    "optimization": "-O3",
+    "requires_override": false
+  },
+  "m4-b-lookahead-phase1": {
+    "method": "04_Lookahead_Adaptive_Beam",
+    "dataset": "B",
+    "stage": "Lookahead_Phase1",
+    "source": "methods/04_Lookahead_Adaptive_Beam/Lookahead_Phase1_B.cpp",
+    "attempts": 12,
+    "solver_warm_start": true,
+    "flags": [
+      "ALL",
+      "ALL"
+    ],
+    "baseline": "warm_start/m4-b-lookahead-phase1",
+    "output": null,
+    "optimization": "-O3",
+    "requires_override": false
+  },
+  "m4-b-lookahead-phase2": {
+    "method": "04_Lookahead_Adaptive_Beam",
+    "dataset": "B",
+    "stage": "Lookahead_Phase2",
+    "source": "methods/04_Lookahead_Adaptive_Beam/Lookahead_Phase2_B.cpp",
+    "attempts": 40,
+    "solver_warm_start": true,
+    "flags": [
+      "ALL",
+      "ALL"
+    ],
+    "baseline": null,
+    "output": null,
+    "optimization": "-O3",
+    "requires_override": true
+  },
+  "m4-b-annealing-phase1": {
+    "method": "04_Lookahead_Adaptive_Beam",
+    "dataset": "B",
+    "stage": "Annealing_Phase1",
+    "source": "methods/04_Lookahead_Adaptive_Beam/Simulated_Annealing_Phase1_B.cpp",
+    "attempts": 30,
+    "solver_warm_start": true,
+    "flags": [
+      "ALL",
+      "ALL"
+    ],
+    "baseline": "warm_start/m4-b-annealing-phase1",
+    "output": null,
+    "optimization": "-O3",
+    "requires_override": false
+  }
+}
